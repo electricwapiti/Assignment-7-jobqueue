@@ -1,4 +1,4 @@
-package org.example;
+
 
 public class Job {
   private String name;
