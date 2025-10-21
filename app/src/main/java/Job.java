@@ -1,23 +1,28 @@
 
+public class Job implements Comparable<Job> {
+    private int priority;
+    private String name;
 
-public class Job {
-  private String name;
-  private int priority;
+    public Job(int priority, String name) {
+        this.priority = priority;
+        this.name = name;
+    }
 
-  Job(String name, int priority) {
-    this.name = name;
-    this.priority = priority;
-  }
+    @Override
+    public int compareTo(Job other) {
+        // Higher priority should come first, so reverse the comparison
+        return Integer.compare(other.priority, this.priority);
+    }
 
-  void execute() {
-    System.out.println("Running the job with name " + this.name + " and priority " + this.priority);
-  }
+    void execute() {
+        System.out.println("Running the job with name " + this.name + " and priority " + this.priority);
+    }
 
-  String getName() {
-    return this.name;
-  }
+    String getName() {
+        return this.name;
+    }
 
-  int getPriority() {
-    return this.priority;
-  }
+    int getPriority() {
+        return this.priority;
+    }
 }
